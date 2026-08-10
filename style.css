@@ -240,3 +240,47 @@ body {
     opacity: 1;
     filter: none;
 }
+
+/* ==========================================
+   ESTADO BLOQUEADO DE LAS MATERIAS
+========================================== */
+
+button.materia.bloqueada {
+    opacity: 0.45 !important;
+    filter: grayscale(100%) !important;
+    cursor: not-allowed !important;
+    position: relative;
+    transform: none !important;
+}
+
+/* Candado */
+
+button.materia.bloqueada::before {
+    content: "🔒";
+    display: block;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+/* Evitar efectos al pasar el mouse */
+
+button.materia.bloqueada:hover {
+    opacity: 0.45 !important;
+    filter: grayscale(100%) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Materias disponibles */
+
+button.materia:not(.bloqueada) {
+    opacity: 1;
+    filter: none;
+}
+
+/* Materias aprobadas */
+
+button.materia.aprobada {
+    opacity: 1 !important;
+    filter: none !important;
+}
