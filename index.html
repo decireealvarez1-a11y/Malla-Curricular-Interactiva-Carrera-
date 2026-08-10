@@ -12,130 +12,498 @@
 
 <body>
 
-    <header class="encabezado">
+<header class="encabezado">
 
-        <h1>Mi Malla Curricular</h1>
+    <h1>Mi Malla Curricular</h1>
 
-        <p>
-            Licenciatura en Lenguas Extranjeras
-            con Énfasis en Inglés
-        </p>
+    <p>
+        Licenciatura en Lenguas Extranjeras
+        con Énfasis en Inglés
+    </p>
 
-        <div class="progreso">
-            <span>Progreso de la carrera</span>
+    <div class="progreso">
 
-            <div class="barra">
-                <div class="barra-progreso"></div>
-            </div>
+        <span>Progreso de la carrera</span>
 
-            <strong>0%</strong>
+        <div class="barra">
+            <div class="barra-progreso"></div>
         </div>
 
-    </header>
+        <strong>0%</strong>
+
+    </div>
+
+</header>
 
 
-    <main class="malla">
-
-        <!-- SEMESTRE 1 -->
-        <section class="semestre">
-
-            <h2>Semestre 1</h2>
-
-            <div class="materias">
-
-                <button class="materia">
-                    <span>Competencias Comunicativas</span>
-                    <small>3 créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Pedagogía para la Solución de Conflictos</span>
-                    <small>3 créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Elementary English</span>
-                    <small>3 créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Introducción a la Licenciatura</span>
-                    <small>3 créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Cátedra Unadista</span>
-                    <small>3 créditos</small>
-                </button>
-
-            </div>
-
-        </section>
+<main class="malla">
 
 
-        <!-- SEMESTRE 2 -->
-        <section class="semestre">
+<!-- ========================= -->
+<!-- PERIODO 1 -->
+<!-- ========================= -->
 
-            <h2>Semestre 2</h2>
+<section class="semestre" data-semestre="1">
 
-            <div class="materias">
+    <h2>Periodo 1</h2>
 
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
+    <p class="creditos">15 créditos</p>
 
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
+    <div class="materias">
 
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
+        <button class="materia">
+            <span>Elementary English</span>
+            <small>Código: 503438689</small>
+        </button>
 
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
+        <button class="materia">
+            <span>Introducción a la Licenciatura en Lenguas Extranjeras con Énfasis en Inglés</span>
+            <small>Código: 503438688</small>
+        </button>
 
-            </div>
+        <button class="materia">
+            <span>Cátedra Unadista</span>
+            <small>Código: 80017</small>
+        </button>
 
-        </section>
+        <button class="materia">
+            <span>Competencias Comunicativas</span>
+            <small>Código: 40003</small>
+        </button>
 
+        <button class="materia">
+            <span>Ética y ciudadanía</span>
+            <small>Código: 40002</small>
+        </button>
 
-        <!-- SEMESTRE 3 -->
-        <section class="semestre">
+    </div>
 
-            <h2>Semestre 3</h2>
-
-            <div class="materias">
-
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
-
-                <button class="materia">
-                    <span>Materia pendiente</span>
-                    <small>Créditos</small>
-                </button>
-
-            </div>
-
-        </section>
+</section>
 
 
-    </main>
-    
+<!-- ========================= -->
+<!-- PERIODO 2 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="2">
+
+    <h2>Periodo 2</h2>
+
+    <p class="creditos">16 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English I</span>
+            <small>Código: 518002</small>
+        </button>
+
+        <button class="materia">
+            <span>Epistemología e Historia de la Pedagogía</span>
+            <small>Código: 520027</small>
+        </button>
+
+        <button class="materia">
+            <span>Prestación servicio social unadista</span>
+            <small>Código: 700004</small>
+        </button>
+
+        <button class="materia">
+            <span>Matemáticas para la Resolución de Problemas</span>
+            <small>Código: 517031</small>
+        </button>
+
+        <button class="materia">
+            <span>Pensamiento Lógico y Matemático</span>
+            <small>Código: 200611</small>
+        </button>
+
+        <button class="materia">
+            <span>Herramientas Digitales para la Gestión del Conocimiento</span>
+            <small>Código: 200610</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 3 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="3">
+
+    <h2>Periodo 3</h2>
+
+    <p class="creditos">16 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English II</span>
+            <small>Código: 518007</small>
+        </button>
+
+        <button class="materia">
+            <span>Teorías del Aprendizaje</span>
+            <small>Código: 517022</small>
+        </button>
+
+        <button class="materia">
+            <span>Fundamentos y Generalidades de la Investigación</span>
+            <small>Código: 150001</small>
+        </button>
+
+        <button class="materia">
+            <span>Introduction to Linguistics</span>
+            <small>Código: 503438691</small>
+        </button>
+
+        <button class="materia">
+            <span>Foreign Language Acquisition and Learning</span>
+            <small>Código: 518015</small>
+        </button>
+
+        <button class="materia">
+            <span>Lengua Materna</span>
+            <small>Código: 518003</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 4 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="4">
+
+    <h2>Periodo 4</h2>
+
+    <p class="creditos">16 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English III</span>
+            <small>Código: 518008</small>
+        </button>
+
+        <button class="materia">
+            <span>Evaluación</span>
+            <small>Código: 520026</small>
+        </button>
+
+        <button class="materia">
+            <span>Didáctica</span>
+            <small>Código: 517020</small>
+        </button>
+
+        <button class="materia">
+            <span>English Phonetics</span>
+            <small>Código: 518014</small>
+        </button>
+
+        <button class="materia">
+            <span>Ética de la Profesión Docente</span>
+            <small>Código: 520025</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Formación Complementaria</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 5 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="5">
+
+    <h2>Periodo 5</h2>
+
+    <p class="creditos">18 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English IV</span>
+            <small>Código: 518009</small>
+        </button>
+
+        <button class="materia">
+            <span>Enfoques Curriculares</span>
+            <small>Código: 517021</small>
+        </button>
+
+        <button class="materia">
+            <span>Methodology in Foreign Language Teaching</span>
+            <small>Código: 518005</small>
+        </button>
+
+        <button class="materia">
+            <span>Didactics of English</span>
+            <small>Código: 503438690</small>
+        </button>
+
+        <button class="materia">
+            <span>Administración y Gestión Educativas</span>
+            <small>Código: 500001</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Interdisciplinar Básico Común</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 6 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="6">
+
+    <h2>Periodo 6</h2>
+
+    <p class="creditos">17 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English V</span>
+            <small>Código: 518010</small>
+        </button>
+
+        <button class="materia">
+            <span>Educación para la Transformación Social</span>
+            <small>Código: 517027</small>
+        </button>
+
+        <button class="materia">
+            <span>Teaching English to Children, Adolescents and Adults</span>
+            <small>Código: 518004</small>
+        </button>
+
+        <button class="materia">
+            <span>Materials Design in EFL</span>
+            <small>Código: 503438692</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Específico</span>
+            <small>Electivo</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Interdisciplinar Básico Común</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 7 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="7">
+
+    <h2>Periodo 7</h2>
+
+    <p class="creditos">17 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English VI</span>
+            <small>Código: 518011</small>
+        </button>
+
+        <button class="materia">
+            <span>Escenarios Educativos Inclusivos</span>
+            <small>Código: 517028</small>
+        </button>
+
+        <button class="materia">
+            <span>Technology in Foreign Language Teaching</span>
+            <small>Código: 518006</small>
+        </button>
+
+        <button class="materia">
+            <span>Intercultural Competence in ELT</span>
+            <small>Código: 503438693</small>
+        </button>
+
+        <button class="materia">
+            <span>Testing and Evaluation in ELT</span>
+            <small>Código: 518023</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Específico</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 8 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="8">
+
+    <h2>Periodo 8</h2>
+
+    <p class="creditos">17 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English VII - English Conversation</span>
+            <small>Código: 518012</small>
+        </button>
+
+        <button class="materia">
+            <span>Investigación Educativa y Pedagógica</span>
+            <small>Código: 517023</small>
+        </button>
+
+        <button class="materia">
+            <span>Integral Pedagogical Practice</span>
+            <small>Código: 518018</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Específico</span>
+            <small>Electivo</small>
+        </button>
+
+        <button class="materia">
+            <span>Teacher Development</span>
+            <small>Código: 518021</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Común</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 9 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="9">
+
+    <h2>Periodo 9</h2>
+
+    <p class="creditos">16 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>English VIII - Academic Writing</span>
+            <small>Código: 503438694</small>
+        </button>
+
+        <button class="materia">
+            <span>Educational Research</span>
+            <small>Código: 518024</small>
+        </button>
+
+        <button class="materia">
+            <span>Research Pedagogical Practice</span>
+            <small>Código: 518019</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Específico</span>
+            <small>Electivo</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Formación Complementaria</span>
+            <small>Electivo</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Común</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- PERIODO 10 -->
+<!-- ========================= -->
+
+<section class="semestre bloqueado" data-semestre="10">
+
+    <h2>Periodo 10</h2>
+
+    <p class="creditos">12 créditos</p>
+
+    <div class="materias">
+
+        <button class="materia">
+            <span>Prácticas educativas mediadas por TIC</span>
+            <small>Código: 517018</small>
+        </button>
+
+        <button class="materia">
+            <span>Research Project</span>
+            <small>Código: 503438695</small>
+        </button>
+
+        <button class="materia">
+            <span>Pedagogical Practice in Online Environments</span>
+            <small>Código: 518020</small>
+        </button>
+
+        <button class="materia">
+            <span>Opción de Grado</span>
+            <small>Curso de grado</small>
+        </button>
+
+        <button class="materia electiva">
+            <span>Curso Electivo Disciplinar Específico</span>
+            <small>Electivo</small>
+        </button>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
 <script src="script.js"></script>
-    
+
 </body>
 
 </html>
