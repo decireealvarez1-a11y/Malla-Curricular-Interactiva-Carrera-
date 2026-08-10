@@ -181,3 +181,23 @@ body {
         font-size: 13px;
     }
 }
+
+/* MATERIA APROBADA */
+
+.materia.aprobada {
+    background: #c9f2d5;
+    border-color: #65b87a;
+    color: #245c34;
+}
+
+.materia.aprobada small {
+    color: #347044;
+}
+
+.materia.aprobada::after {
+    content: "✓ Aprobada";
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
