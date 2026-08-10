@@ -202,39 +202,41 @@ body {
     font-weight: bold;
 }
 
-/* ========================================
-   PERIODOS BLOQUEADOS
-======================================== */
-
-.semestre.bloqueado {
-    opacity: 0.55;
-    filter: grayscale(25%);
-}
-
-.semestre.bloqueado h2 {
-    background: #aaa0b2;
-}
-
-.semestre.bloqueado::before {
-    content: "🔒 Bloqueado";
-    display: block;
-    text-align: center;
-    font-size: 12px;
-    font-weight: bold;
-    color: #756b7c;
-    margin-bottom: 8px;
-}
-
-
-/* ========================================
+/* ==========================================
    MATERIAS BLOQUEADAS
-======================================== */
+   ========================================== */
 
-.materia:disabled {
+.materia.bloqueada {
+    opacity: 0.55;
+    filter: grayscale(70%);
     cursor: not-allowed;
+    position: relative;
 }
 
-.materia:disabled:hover {
-    transform: none;
-    box-shadow: none;
+/* Candado en materias bloqueadas */
+
+.materia.bloqueada::before {
+    content: "🔒";
+    display: block;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+/* ==========================================
+   MATERIAS DESBLOQUEADAS
+   ========================================== */
+
+.materia:not(.bloqueada) {
+    opacity: 1;
+    filter: none;
+    cursor: pointer;
+}
+
+/* ==========================================
+   MATERIAS APROBADAS
+   ========================================== */
+
+.materia.aprobada {
+    opacity: 1;
+    filter: none;
 }
