@@ -201,3 +201,40 @@ body {
     font-size: 11px;
     font-weight: bold;
 }
+
+/* ========================================
+   PERIODOS BLOQUEADOS
+======================================== */
+
+.semestre.bloqueado {
+    opacity: 0.55;
+    filter: grayscale(25%);
+}
+
+.semestre.bloqueado h2 {
+    background: #aaa0b2;
+}
+
+.semestre.bloqueado::before {
+    content: "🔒 Bloqueado";
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #756b7c;
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   MATERIAS BLOQUEADAS
+======================================== */
+
+.materia:disabled {
+    cursor: not-allowed;
+}
+
+.materia:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
