@@ -1,6 +1,5 @@
 // ==========================================
-// MALLA CURRICULAR INTERACTIVA
-// DESBLOQUEO POR PRERREQUISITOS
+// MALLA CURRICULAR - DESBLOQUEO POR MATERIA
 // ==========================================
 
 const materias = document.querySelectorAll(".materia");
@@ -12,7 +11,6 @@ const porcentaje = document.querySelector(".progreso strong");
 // ==========================================
 
 const prerrequisitos = {
-
     "English I": "Elementary English",
     "English II": "English I",
     "English III": "English II",
@@ -21,12 +19,11 @@ const prerrequisitos = {
     "English VI": "English V",
     "English VII": "English VI",
     "English VIII": "English VII"
-
 };
 
 
 // ==========================================
-// AVANCE GUARDADO
+// MATERIAS APROBADAS
 // ==========================================
 
 let materiasAprobadas =
@@ -34,21 +31,76 @@ let materiasAprobadas =
 
 
 // ==========================================
-// OBTENER NOMBRE DE LA MATERIA
+// CONVERTIR DATOS ANTIGUOS
 // ==========================================
 
-function nombreMateria(materia) {
+// El código anterior guardaba números.
+// Los convertimos a nombres si todavía existen.
 
-    return materia.textContent
-        .replace("✓ Aprobada", "")
-        .replace("🔒", "")
-        .trim();
+if (
+    materiasAprobadas.length > 0 &&
+    typeof materiasAprobadas[0] === "number"
+) {
+
+    materiasAprobadas = materiasAprobadas
+        .map(indice => {
+
+            if (materias[indice]) {
+                return obtenerNombre(materias[indice]);
+            }
+
+            return null;
+        })
+        .filter(Boolean);
+
+    guardar();
 
 }
 
 
 // ==========================================
-// COMPROBAR SI UNA MATERIA ESTÁ APROBADA
+// OBTENER SOLO EL NOMBRE
+// ==========================================
+
+function obtenerNombre(materia) {
+
+    const titulo =
+        materia.querySelector("span");
+
+    if (titulo) {
+        return titulo.textContent.trim();
+    }
+
+    // Si no existe span, tomar el primer texto
+    // antes de "Código"
+
+    let texto = materia.textContent.trim();
+
+    texto = texto.split("Código")[0];
+
+    return texto
+        .replace("✓ Aprobada", "")
+        .replace("🔒", "")
+        .trim();
+}
+
+
+// ==========================================
+// GUARDAR
+// ==========================================
+
+function guardar() {
+
+    localStorage.setItem(
+        "materiasAprobadas",
+        JSON.stringify(materiasAprobadas)
+    );
+
+}
+
+
+// ==========================================
+// ¿ESTÁ APROBADA?
 // ==========================================
 
 function estaAprobada(nombre) {
@@ -59,49 +111,58 @@ function estaAprobada(nombre) {
 
 
 // ==========================================
-// COMPROBAR SI UNA MATERIA ESTÁ DESBLOQUEADA
+// ¿ESTÁ DESBLOQUEADA?
 // ==========================================
 
 function estaDesbloqueada(nombre) {
 
-    // Si no tiene prerrequisito,
-    // queda disponible inicialmente.
     if (!prerrequisitos[nombre]) {
         return true;
     }
 
-    const requisito = prerrequisitos[nombre];
+    return estaAprobada(
+        prerrequisitos[nombre]
+    );
 
-    return estaAprobada(requisito);
 }
 
 
 // ==========================================
-// ACTUALIZAR ESTADO DE LAS MATERIAS
+// ACTUALIZAR MATERIAS
 // ==========================================
 
 function actualizarMaterias() {
 
     materias.forEach(materia => {
 
-        const nombre = nombreMateria(materia);
+        const nombre = obtenerNombre(materia);
 
-        // ------------------------------
-        // MATERIA APROBADA
-        // ------------------------------
+        // Quitar bloqueo antiguo de semestre
+        const semestre =
+            materia.closest(".semestre");
+
+        if (semestre) {
+            semestre.classList.remove("bloqueado");
+        }
+
+
+        // -------------------------------
+        // APROBADA
+        // -------------------------------
 
         if (estaAprobada(nombre)) {
 
-            materia.classList.add("aprobada");
             materia.disabled = false;
+            materia.classList.add("aprobada");
+            materia.classList.remove("bloqueada");
 
             return;
         }
 
 
-        // ------------------------------
-        // MATERIA DESBLOQUEADA
-        // ------------------------------
+        // -------------------------------
+        // DESBLOQUEADA
+        // -------------------------------
 
         if (estaDesbloqueada(nombre)) {
 
@@ -111,9 +172,9 @@ function actualizarMaterias() {
         }
 
 
-        // ------------------------------
-        // MATERIA BLOQUEADA
-        // ------------------------------
+        // -------------------------------
+        // BLOQUEADA
+        // -------------------------------
 
         else {
 
@@ -128,36 +189,22 @@ function actualizarMaterias() {
 
 
 // ==========================================
-// CLIC EN LAS MATERIAS
+// CLIC EN MATERIAS
 // ==========================================
 
 materias.forEach(materia => {
 
-    materia.addEventListener("click", function () {
+    materia.addEventListener("click", () => {
 
         if (materia.disabled) {
             return;
         }
 
-        const nombre = nombreMateria(materia);
+        const nombre = obtenerNombre(materia);
 
 
-        // Si ya está aprobada
-        // permite quitar la aprobación
-        if (estaAprobada(nombre)) {
-
-            materiasAprobadas =
-                materiasAprobadas.filter(
-                    materia => materia !== nombre
-                );
-
-            materia.classList.remove("aprobada");
-
-        }
-
-        // Si no está aprobada
-        // la marcamos como aprobada
-        else {
+        // Aprobar
+        if (!estaAprobada(nombre)) {
 
             materiasAprobadas.push(nombre);
 
@@ -165,15 +212,21 @@ materias.forEach(materia => {
 
         }
 
+        // Desaprobar
+        else {
 
-        // Guardar
-        localStorage.setItem(
-            "materiasAprobadas",
-            JSON.stringify(materiasAprobadas)
-        );
+            materiasAprobadas =
+                materiasAprobadas.filter(
+                    item => item !== nombre
+                );
+
+            materia.classList.remove("aprobada");
+
+        }
 
 
-        // Actualizar desbloqueos
+        guardar();
+
         actualizarMaterias();
 
         actualizarProgreso();
@@ -184,7 +237,7 @@ materias.forEach(materia => {
 
 
 // ==========================================
-// BARRA DE PROGRESO
+// PROGRESO
 // ==========================================
 
 function actualizarProgreso() {
@@ -201,22 +254,20 @@ function actualizarProgreso() {
     }
 
     const progreso =
-        Math.round((aprobadas / total) * 100);
+        Math.round(
+            (aprobadas / total) * 100
+        );
 
 
     if (barraProgreso) {
-
         barraProgreso.style.width =
             progreso + "%";
-
     }
 
 
     if (porcentaje) {
-
         porcentaje.textContent =
             progreso + "%";
-
     }
 
 }
@@ -226,15 +277,6 @@ function actualizarProgreso() {
 // INICIAR
 // ==========================================
 
-materias.forEach(materia => {
-
-    const nombre = nombreMateria(materia);
-
-    if (estaAprobada(nombre)) {
-        materia.classList.add("aprobada");
-    }
-
-});
-
 actualizarMaterias();
+
 actualizarProgreso();
