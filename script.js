@@ -357,3 +357,57 @@ function actualizarProgreso() {
 actualizarMaterias();
 
 actualizarProgreso();
+
+// ==========================================
+// GUARDAR MATERIAS APROBADAS
+// ==========================================
+
+const materias = document.querySelectorAll(".materia");
+
+materias.forEach(materia => {
+    materia.addEventListener("click", function () {
+
+        // No permitir aprobar materias bloqueadas
+        if (materia.classList.contains("bloqueada")) {
+            return;
+        }
+
+        // Cambiar estado de aprobada
+        materia.classList.toggle("aprobada");
+
+        // Guardar las materias aprobadas
+        const aprobadas = [];
+
+        document.querySelectorAll(".materia.aprobada").forEach(aprobada => {
+            aprobadas.push(aprobada.innerText);
+        });
+
+        localStorage.setItem(
+            "materiasAprobadas",
+            JSON.stringify(aprobadas)
+        );
+
+        // Actualizar bloqueos y progreso
+        actualizarMaterias();
+        actualizarProgreso();
+    });
+});
+
+
+// ==========================================
+// RECUPERAR MATERIAS AL ABRIR LA MALLA
+// ==========================================
+
+const materiasGuardadas = JSON.parse(
+    localStorage.getItem("materiasAprobadas") || "[]"
+);
+
+materias.forEach(materia => {
+    if (materiasGuardadas.includes(materia.innerText)) {
+        materia.classList.add("aprobada");
+    }
+});
+
+// Actualizar estados al cargar
+actualizarMaterias();
+actualizarProgreso();
