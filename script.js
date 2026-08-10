@@ -11,14 +11,91 @@ const porcentaje = document.querySelector(".progreso strong");
 // ==========================================
 
 const prerrequisitos = {
+
+    // ==========================================
+    // INGLÉS
+    // ==========================================
+
     "English I": "Elementary English",
     "English II": "English I",
     "English III": "English II",
     "English IV": "English III",
     "English V": "English IV",
     "English VI": "English V",
-    "English VII": "English VI",
-    "English VIII": "English VII"
+    "English VII - English Conversation": "English VI",
+    "English VIII - Academic Writing": "English VII - English Conversation",
+
+
+    // ==========================================
+    // PEDAGOGÍA Y DIDÁCTICA
+    // ==========================================
+
+    "Teorías del Aprendizaje": "Epistemología e Historia de la Pedagogía",
+    "Didáctica": "Teorías del Aprendizaje",
+    "Enfoques Curriculares": "Didáctica",
+    "Methodology in Foreign Language Teaching": "Enfoques Curriculares",
+    "Didactics of English": "Methodology in Foreign Language Teaching",
+    "Teaching English to Children, Adolescents and Adults": "Didactics of English",
+    "Technology in Foreign Language Teaching": "Teaching English to Children, Adolescents and Adults",
+    "Intercultural Competence in ELT": "Technology in Foreign Language Teaching",
+    "Teacher Development": "Intercultural Competence in ELT",
+
+
+    // ==========================================
+    // EVALUACIÓN
+    // ==========================================
+
+    "Evaluación": "Teorías del Aprendizaje",
+    "Testing and Evaluation in ELT": "Evaluación",
+
+
+    // ==========================================
+    // INVESTIGACIÓN
+    // ==========================================
+
+    "Fundamentos y Generalidades de la Investigación":
+        "Herramientas Digitales para la Gestión del Conocimiento",
+
+    "Investigación Educativa y Pedagógica":
+        "Fundamentos y Generalidades de la Investigación",
+
+    "Educational Research":
+        "Investigación Educativa y Pedagógica",
+
+    "Research Project":
+        "Educational Research",
+
+
+    // ==========================================
+    // PRÁCTICA PEDAGÓGICA
+    // ==========================================
+
+    "Integral Pedagogical Practice":
+        "Teaching English to Children, Adolescents and Adults",
+
+    "Research Pedagogical Practice":
+        "Integral Pedagogical Practice",
+
+    "Pedagogical Practice in Online Environments":
+        "Research Pedagogical Practice",
+
+    "Prácticas educativas mediadas por TIC":
+        "Pedagogical Practice in Online Environments",
+
+
+    // ==========================================
+    // LINGÜÍSTICA
+    // ==========================================
+
+    "Introduction to Linguistics":
+        "English II",
+
+    "Foreign Language Acquisition and Learning":
+        "Introduction to Linguistics",
+
+    "English Phonetics":
+        "Introduction to Linguistics"
+
 };
 
 
